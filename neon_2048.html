@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#030315" />
+  <title>NEON 2048 — WebGL Edition</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main class="game" id="game">
+    <header class="topbar">
+      <h1>NEON <span>2048</span></h1>
+      <div class="scores">
+        <div class="scorebox"><small>SCORE</small><strong id="score">0</strong></div>
+        <div class="scorebox"><small>BEST</small><strong id="best">0</strong></div>
+      </div>
+    </header>
+
+    <section class="board-wrap" id="boardWrap" aria-label="2048 게임 보드">
+      <canvas id="gameCanvas" aria-label="WebGL로 렌더링된 3D 2048 보드"></canvas>
+      <div class="fx" id="fx" aria-hidden="true"></div>
+      <div class="overlay" id="overlay">
+        <div>
+          <h2>GAME OVER</h2>
+          <p>더 이상 움직일 수 없습니다.</p>
+          <button id="retry">다시 시작</button>
+        </div>
+      </div>
+      <div class="webgl-error" id="webglError" role="alert">
+        <strong>WebGL을 사용할 수 없습니다.</strong>
+        <span>브라우저의 하드웨어 가속을 켠 뒤 새로고침해 주세요.</span>
+      </div>
+    </section>
+
+    <footer class="controls">
+      <div class="hint">방향키 / WASD / 화면 스와이프로 이동</div>
+      <button id="restart">새 게임</button>
+    </footer>
+  </main>
+  <script src="./game.js"></script>
+</body>
+</html>
